@@ -395,6 +395,14 @@ Temporary Items
 =======
 # Local
 .env
+.pnpm-store
+.agents/
+.claude/
+.windsurf/
 dist
 .webpack
 .serverless/**/*.zip
+
+.cursor/
+
+/generated/prisma
