@@ -9,6 +9,7 @@ export default defineConfig({
     path: "prisma/migrations",
   },
   datasource: {
-    url: process.env["DATABASE_URL"],
+    // ponytail: migrate needs session/direct (not pgbouncer :6543); app runtime still uses DATABASE_URL via adapter
+    url: process.env["DIRECT_URL"] ?? process.env["DATABASE_URL"],
   },
 });

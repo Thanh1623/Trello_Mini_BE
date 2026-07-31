@@ -24,12 +24,16 @@ async function bootstrap(): Promise<void> {
     }),
   );
 
-  const corsOrigin = configService.get<string>('CORS_ORIGIN', 'http://localhost:5173');
+  const corsOrigin = configService.get<string>(
+    'CORS_ORIGIN',
+    'http://localhost:5173',
+  );
   app.enableCors({
     origin: corsOrigin.split(',').map((origin) => origin.trim()),
     credentials: true,
   });
 
+  // Swagger để test API
   const swaggerConfig = new DocumentBuilder()
     .setTitle('Trello Mini API')
     .setDescription('REST API for Trello Mini project')
